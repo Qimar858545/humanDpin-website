@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human DPIN - Decentralized Personal Intelligent Number</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --dark-blue: #0a131a;
+            --medium-blue: #141e27;
+            --accent-blue: #014d81;
+            --teal: #24b6bb;
+            --gold: #d1aa4f;
+            --white: #ffffff;
+            --light-text: #f0f8ff;
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-blue);
+            color: var(--light-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, var(--accent-blue), var(--teal));
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(1, 77, 129, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--teal), var(--accent-blue));
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+
+        .btn:hover:before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(1, 77, 129, 0.4);
+        }
+
+        .btn-glow {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(36, 182, 187, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(36, 182, 187, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(36, 182, 187, 0);
+            }
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            display: inline-block;
+            padding-bottom: 10px;
+            position: relative;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--teal), var(--gold));
+            bottom: 0;
+            left: 20%;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(10, 19, 26, 0.9);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .logo-text span {
+            color: var(--teal);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--teal);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--light-text);
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(10, 19, 26, 0.8), rgba(10, 19, 26, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%230a131a"/><path d="M0 0L100 100" stroke="%23141e27" stroke-width="2"/><path d="M100 0L0 100" stroke="%23141e27" stroke-width="2"/></svg>');
+            background-size: cover;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--teal), var(--accent-blue));
+            opacity: 0.5;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--medium-blue);
+            position: relative;
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 40px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .about-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Problems & Solutions Section */
+        .problems {
+            background-color: var(--dark-blue);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .problem-card {
+            background: linear-gradient(145deg, var(--medium-blue), var(--dark-blue));
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--teal), var(--gold));
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .problem-card h3 {
+            color: var(--teal);
+            font-size: 22px;
+        }
+
+        .problem-card p {
+            font-size: 16px;
+        }
+
+        /* Technology Stack Section */
+        .tech-stack {
+            background-color: var(--medium-blue);
+        }
+
+        .tech-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .tech-card {
+            background: linear-gradient(145deg, var(--dark-blue), var(--medium-blue));
+            border-radius: 10px;
+            padding: 30px;
+            width: 250px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .tech-icon {
+            font-size: 40px;
+            color: var(--teal);
+            margin-bottom: 20px;
+        }
+
+        .tech-card h3 {
+            color: var(--gold);
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .tech-card p {
+            font-size: 14px;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(rgba(10, 19, 26, 0.9), rgba(10, 19, 26, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23014d81"/><path d="M0 0L100 100" stroke="%2324b6bb" stroke-width="2"/><path d="M100 0L0 100" stroke="%2324b6bb" stroke-width="2"/></svg>');
+            background-size: cover;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .cta h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--medium-blue);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            color: var(--teal);
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-column p, .footer-column a {
+            color: var(--light-text);
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--teal);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, var(--accent-blue), var(--teal));
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(36, 182, 187, 0.4);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 968px) {
+            .nav-links {
+                position: absolute;
+                right: 0;
+                top: 70px;
+                background-color: var(--medium-blue);
+                height: calc(100vh - 70px);
+                width: 250px;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 40px;
+                transform: translateX(100%);
+                transition: transform 0.5s ease-in;
+                z-index: 100;
+            }
+
+            .nav-links li {
+                margin: 20px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .about-text, .about-image {
+                flex: 100%;
+                padding-right: 0;
+            }
+
+            .about-image {
+                margin-top: 40px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        .nav-active {
+            transform: translateX(0%) !important;
+        }
+
+        .toggle .line1 {
+            transform: rotate(-45deg) translate(-5px, 6px);
+        }
+
+        .toggle .line2 {
+            opacity: 0;
+        }
+
+        .toggle .line3 {
+            transform: rotate(45deg) translate(-5px, -6px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <!-- Placeholder for logo -->
+                <div style="width: 50px; height: 50px; background: linear-gradient(45deg, var(--teal), var(--accent-blue)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 10px;">
+                    <span style="color: white; font-weight: bold;">HD</span>
+                </div>
+                <div class="logo-text">Human <span>DPIN</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#problems">Problems & Solutions</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="particles" id="particles"></div>
+        <div class="container hero-content">
+            <h1>Human DPIN: Quantifying Human Worth On-Chain</h1>
+            <p>Human DPIN (Human Decentralized Personal Intelligent Number) is a voice-based system that uses AI and DAO to quantify and showcase human worth—focusing on wisdom, experience, kindness, and knowledge on-chain.</p>
+            <div class="hero-buttons">
+                <a href="#about" class="btn btn-glow">Learn More</a>
+                <a href="https://example.com/whitepaper.pdf" target="_blank" class="btn">Read White Paper</a>
+                <a href="#contact" class="btn">Join The Movement</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Human DPIN</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Mission</h3>
+                    <p>At Human DPIN, we believe every individual possesses undeniable talent. However this talent goes unseen because there is no platform that gives these individuals the visibility and recognition they deserve. Human DPIN is here to change that.</p>
+                    <p>Our mission is to create a space where talent is not only showcased but also rewarded and elevated based on qualities like wisdom, experience, and kindness giving people the opportunity to shine globally.</p>
+                    <p>Human DPIN (Decentralized Personal Intelligent Number) is the world's first on-chain scoring system designed to recognize and reward the intangible human values individuals possess.</p>
+                    <p>Unlike traditional metrics of identity and value, Human DPIN evaluates individuals based on their insightful speech, life experience, and emotional presence, offering a live and transparent scoring layer secured on the blockchain.</p>
+                    <p>By redefining how human value is measured and stored, Human DPIN introduces a new foundation for decentralized reputation, trust, and incentive systems.</p>
+                </div>
+                <div class="about-image">
+                    <!-- Placeholder for about image -->
+                    <div style="width: 100%; height: 300px; background: linear-gradient(145deg, var(--accent-blue), var(--teal)); border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-brain" style="font-size: 80px; color: white;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems & Solutions Section -->
+    <section id="problems" class="problems">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Human DPIN?</h2>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>Visibility for Hidden Talent</h3>
+                    <p>For years, talented individuals have struggled to find visibility. Despite their skills and contributions, many remain in the background, unable to reach a broader audience.</p>
+                    <p>The traditional CV often fails to reflect the true value of an individual, focusing on rigid qualifications rather than the holistic human qualities that truly define a person's worth.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Ignored Local Talent and Wisdom</h3>
+                    <p>Problem: People with powerful ideas remain unheard because they lack fame, platforms, or formal education.</p>
+                    <p>Solution: Voice-based moments of wisdom can be recorded, scored by AI and validated by the community (DAO).</p>
+                </div>
+                <div class="problem-card">
+                    <h3>Inexperienced Leadership in Power</h3>
+                    <p>Problem: Many government and NGO roles are filled by individuals with credentials but little lived wisdom.</p>
+                    <p>Solution: DPIN scoring makes visible the lived intelligence of individuals for better selection processes.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>AI is Rising, Human Presence is Shrinking</h3>
+                    <p>Problem: As artificial intelligence grows, we risk sidelining emotional depth and cultural wisdom.</p>
+                    <p>Solution: The system measures emotional intelligence, tone, and wisdom preserving what makes humans valuable.</p>
+                </div>
+                <div class="problem-card">
+                    <h3>No Universal Human Value System</h3>
+                    <p>Problem: We track money, clicks, and followers but not true human growth, wisdom, or depth.</p>
+                    <p>Solution: DPIN introduces a soul-based scoring system for the future - a decentralized measure of who you are.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack Section -->
+    <section id="technology" class="tech-stack">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Solutions</h2>
+            </div>
+            <div class="tech-cards">
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>AI Layer</h3>
+                    <p>Analyzes and scores each voice moment based on speech recognition, NLP, emotional tone analysis, and pattern recognition.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h3>Blockchain Layer</h3>
+                    <p>Ensures all scores and value records are secure, transparent, and decentralized with on-chain DPIN scores.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>DAO Layer</h3>
+                    <p>Ensures fairness, cultural relevance, and human judgment through community validation of voice moments.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Wisdom Marketplace</h3>
+                    <p>Where your voice becomes an asset. Tokenize your wisdom and insights, connecting those who have wisdom with those who seek for it.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Reputation Finance</h3>
+                    <p>Your reputation score unlocks micro-loans, empowering you to borrow based on trust and contributions, not just credit scores.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Application Layer</h3>
+                    <p>Interfaces that allow users to interact with the system and earn rewards through mobile and web apps.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Join the Human Value Revolution?</h2>
+            <p>Be part of the movement that recognizes and rewards true human potential. It's time to put financial power back into the hands of the people.</p>
+            <a href="#contact" class="btn btn-glow">Get Started Today</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Human DPIN</h3>
+                    <p>The world's first on-chain scoring system designed to recognize and reward the intangible human values individuals possess.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <p>X (Twitter): @Human_Dpin</p>
+                    <p>Email: familykoboko518@gmail.com</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                        <a href="t.me/human_Dpin"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </di>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <a href="#about">About</a>
+                    <a href="#problems">Problems & Solutions</a>
+                    <a href="#technology">Technology</a>
+                    <a href="https://example.com/whitepaper.pdf" target="_blank">White Paper</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Human DPIN. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Create animated particles
+        document.addEventListener('DOMContentLoaded', function() {
+            const particlesContainer = document.getElementById('particles');
+            const numberOfParticles = 50;
+            
+            for (let i = 0; i < numberOfParticles; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size between 5 and 15 pixels
+                const size = Math.random() * 10 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation delay
+                particle.style.animationDelay = `${Math.random() * 15}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+            
+            // Mobile navigation toggle
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('nav-active');
+                hamburger.classList.toggle('toggle');
+            });
+            
+            // Close mobile nav when clicking on a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('nav-active');
+                    hamburger.classList.remove('toggle');
+                });
+            });
+            
+            // Add scroll animation to elements
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.problem-card, .tech-card').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
